@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inder&display=swap');
+
+.container {
+    position: fixed; /* เปลี่ยนจาก absolute เป็น fixed */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 9999; /* กันไว้เผื่อหน้าอื่นมีอะไรซ้อน */
+    overflow: hidden; /* กันการเลื่อนภายใน container นี้ด้วย */
+}
+
+/* กล่องเนื้อหา */
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    padding: 20px;
+    font-family: 'Kanit', sans-serif;
+    background-color: rgba(0, 0, 0, 0.5); /* กล่องเนื้อหาใสๆ เพิ่ม contrast */
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* โลโก้ */
+.logo {
+    width: 130px;
+    margin-bottom: 30px;
+}
+
+/* ข้อความ Welcome */
+.welcome-text {
+    font-size: 50px;
+    font-weight: bold;
+    margin: 10px 0;
+    letter-spacing: 2px;
+    font-family: 'Inder', sans-serif;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* คำอธิบายใต้หัวข้อ */
+.description-text {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-bottom: 30px;
+    color: #e0e0e0;
+    text-align: center;
+    font-family: 'Kanit', sans-serif;
+}
+
+/* หัวข้อ "รูปแบบบัญชี" */
+.choice-heading {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+/* กล่องปุ่ม */
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 10px;
+    font-family: 'Kanit', sans-serif;
+}
+
+/* ปุ่ม */
+.customer-button,
+.owner-button {
+    background-color: #ffffff;
+    color: #0b1e35;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 15px 40px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    width: 240px;
+    text-align: center;
+    font-family: 'Kanit', sans-serif;
+}
+
+.customer-button:hover,
+.owner-button:hover {
+    background-color: #f5f5f5;
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* คำอธิบายใต้ปุ่ม */
+.description-group {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    gap: 70px;
+    margin-top: 10px;
+}
+
+.customer-description,
+.owner-description {
+    font-size: 14px;
+    color: #cccccc;
+    text-align: center;
+    width: 220px;
+}
+
+/* เส้นแบ่งตรงกลาง */
+.divider {
+    width: 1px;
+    height: 80px;
+    background-color: #cccccc;
+}

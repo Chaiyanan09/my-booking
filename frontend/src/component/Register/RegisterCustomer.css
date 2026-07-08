@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=Inder&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap');
+
+html, body {
+  overflow: auto !important;
+  height: auto !important;
+ 
+}
+
+
+
+.container1 {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(to right, #07213A 24%, #0C3B67 61%, #135BA0 90%);
+  padding: 40px 20px;
+  position: relative;
+  background: linear-gradient(to bottom, #0b1e35, #ffffff);
+  
+  
+}
+
+
+/* ====== Header ====== */
+.register-header {
+  text-align: center;
+  background-color:#1c2536;
+  border-radius: 15px 15px 0 0;
+  color: #ffffff;
+  width: 100%;
+  height: 120px; /* หรือกำหนดเป็น fixed height เช่น 120px */
+  font-family: 'Inder', sans-serif;
+  top : -20px;
+  position: relative;
+}
+
+.register-logo {
+  height:40px; /* 🔹 ลดขนาดรูป */
+  width: auto; /* 🔹 ให้สัดส่วนรูปคงที่ */
+  vertical-align: middle;
+  margin-right: 5px;
+  position : relative;
+  top : 20px;
+}
+
+
+.register-header h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0;
+  position: relative;
+  left : -10px;
+  
+}
+
+.register-header h1 span {
+  left: 10px; /* 🔹 ขยับ MatchWeb ไปทางขวา */
+  top : 20px;
+  position: relative;
+}
+
+
+.register-header p{
+  position: relative;
+  top:98px;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 0px;
+  margin-bottom: 15px; 
+  color: #ffffff; 
+  font-family: 'Kanit', sans-serif;
+  top : 40px;
+}
+
+
+.right-side {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  max-width: 1000px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  font-family: 'Kanit', sans-serif;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3); /* ✅ ตรงนี้ทำให้เกิดเงา */
+}
+
+.register-heading {
+  font-size: 26px;
+  color: black;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.subtext {
+  text-align: center;
+  color: gray;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* กล่อง input ของฟอร์ม */
+.form-container1414{
+  display: flex;
+  justify-content: flex-start; /* ขยับไปทางซ้าย */
+  gap: 40px;
+  margin-left: 15px; /* ลดระยะห่างไปทางซ้าย */
+  margin-top: 50px;
+  
+}
+
+.form-row{
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+  width: 48%;
+
+}
+
+/* กล่องรูปโปรไฟล์ + เพศ + เบอร์โทรศัพท์ */
+.profile-gender-phone-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: -40px;
+  margin-left: 10px;
+  width: 100%;
+  align-items: center; /* ทำให้กล่อง input ตรงกัน */
+ 
+}
+
+/* ปรับขนาดให้เท่ากัน */
+.profile-section, .gender-section{
+  display: flex;
+  flex-direction: column;
+  width: 220px; /* ลดขนาด */
+  position: relative;
+  left :-1px;
+}
+
+.gender-section{
+  position: relative;
+  left : -45px;
+}
+
+.phone-section {
+  width: 220px;
+  position: relative;
+  left : 10px;
+}
+
+.phone-section input[type="tel"] {
+  display: block;
+  margin-left: -270px; /* ✅ ขยับไปทางซ้าย */
+  width: 205%; /* ให้ขนาดกว้างเท่ากับอีเมล */
+  height: 44px;
+  padding: 10px 10px; /* ✅ ลด padding เพื่อให้ข้อความชิด */
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  background-color: #ffffff;
+  color: black;
+  box-sizing: border-box;
+  text-align: left; /* ✅ จัดข้อความไปทางซ้าย */
+  margin-top: 10px;
+}
+
+.phone-section label {
+  display: block;
+  position: relative;
+  top: -2px; /* ขยับลง */
+  right: 271px;
+  width: 500px;
+}
+
+
+/* ปรับ input */
+.profile-section input[type="file"] {
+  width: 100%;
+  height: 44px;
+  padding: 10px 10px; /* ✅ ลด padding เพื่อให้ข้อความชิด */
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  background-color: #ffffff;
+  color: black;
+  box-sizing: border-box;
+  text-align: left; /* ✅ จัดข้อความไปทางซ้าย */
+  margin-left: 10px;
+}
+
+.profile-section label {
+  display: block;
+  position: relative;
+  top: -2px; /* ขยับลง */
+  right: -10px;
+  width: 500px;
+}
+
+.gender-section select {
+  display: block;
+  width: 73%;
+  height: 44px;
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  background-color: #ffffff;
+  color: black;
+  box-sizing: border-box;
+  margin-left: -90px; /* ✅ ขยับ input ไปทางซ้าย */
+}
+
+
+.gender-section label {
+  display: block;
+  position: relative;
+  top: -8px; /* ขยับลง */
+  right: 90px;
+}
+
+
+label {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: black;
+}
+
+/* ปรับ input ให้ดูดีขึ้น */
+input,
+select {
+  width: 100%;
+  height: 45px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  background-color: #ffffff;
+  color: black;
+  box-sizing: border-box;
+}
+
+
+
+.location-container1 {
+  display: grid;
+  justify-content: flex-start; /* ขยับไปซ้ายให้ตรงกับวันเกิด */
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-left: 2px; /* ✅ ปรับระยะห่างให้ตรง */
+  margin-top: 8px;
+}
+
+.location-container select {
+  flex: 1;
+  min-width: 30%;
+  height: 45px;
+  text-align: center;
+}
+
+/* ปุ่มลงทะเบียน */
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.register-button {
+  background-color: #07213A;
+  color: #ffffff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  font-family: "Kanit", sans-serif;
+
+}
+
+.register-button:hover {
+  background-color: #07213A;
+  scale : 1.01;
+}
+
+/* ปรับสีลิงก์ */
+.login-link {
+  margin-top: 15px;
+  color: #007bff;
+  cursor: pointer;
+  text-align: center;
+  font-size: 14px;
+}
+
+.error-message-register {
+  color: red; /* เปลี่ยนสีข้อความเป็นสีแดง */
+  font-size: 16px; /* ลดขนาดฟอนต์ */
+  margin-left: 10px; /* ขยับให้ห่างจากข้อความ Label */
+  font-weight: bold; /* ไม่ให้ตัวหนาเท่ากับ Label */
+  display: inline; /* ทำให้ข้อความอยู่บรรทัดเดียวกัน */
+  position: relative;
+}
+
+/* ปรับแต่ง Popup OTP SweetAlert2 */
+.otp-popup {
+  font-family: 'Kanit', sans-serif;
+  border-radius: 16px;
+}
+
+.otp-popup-input {
+  border-radius: 10px;
+  font-size: 18px;
+  padding: 10px;
+  text-align: center;
+  width: 90% !important;
+  max-width : 500px;
+  margin-left : 25px;
+}
+
+.otp-popup-confirm-btn {
+  background-color: #2E4374 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 8px 20px !important;
+}
+
+.otp-popup-cancel-btn {
+  border-radius: 8px !important;
+  padding: 8px 20px !important;
+}
+
+.swal2-title {
+  color: #2E4374;
+  font-size: 22px;
+}
+
+.otp-popup {
+  font-family: 'Kanit', sans-serif !important;
+  border-radius: 12px !important;
+  max-width: 1500px;
+}
+
+
+

@@ -1,0 +1,217 @@
+
+
+.booking-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  margin-top: 5%;
+  background: linear-gradient(to bottom, #f0f4f8, #e0e8f1); /* เพิ่มความนุ่มนวลให้กับพื้นหลัง */
+  border-radius: 10px;
+  min-height: 100vh;
+  
+}
+
+.booking-content {
+  display: flex;
+  flex-wrap: wrap; /* ให้การ์ดล้นแล้วขึ้นบรรทัดใหม่ */
+  justify-content: center !important; /* จัดให้อยู่กึ่งกลาง */
+  gap: 20px;
+  width: 100%;
+}
+
+.booking-card {
+  display: flex;
+  align-items: center;
+  width: 45%; /* ปรับขนาดการ์ดให้แบ่งเป็น 2 ส่วน */
+  flex: 1; /* ปรับให้ขนาดการ์ดยืดได้ */
+  max-width: 45%; /* จำกัดขนาดให้ไม่เกินครึ่งหนึ่งของพื้นที่ */
+  min-width: 400px; /* ป้องกันการ์ดเล็กเกินไป */
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้มิติ */
+  padding: 20px;
+  gap: 20px;
+  border: 1px solid #ddd; /* ขอบเบาๆ */
+  min-height: 300px; /* เพิ่มความสูงของการ์ด */
+  transition: 0.3s;
+  margin-top : 30px;
+  
+  
+}
+
+.booking-card:hover {
+  transform: scale(1.02); /* เพิ่มการขยายขนาดเมื่อโฮเวอร์ */
+}
+
+.booking-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.booking-image {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #001f3f;
+}
+
+.booking-right {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #001f3f; /* สีตัวอักษรเข้มให้คมชัด */
+  
+}
+
+.booking-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #0084ff; /* สีน้ำเงินเข้มให้ดูเด่น */
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.input-field:focus {
+  border-color: #0084ff; /* สีที่ขอบเมื่อมีการโฟกัส */
+}
+
+.confirm-button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  font-size: 18px;
+  background: #001f3f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  width : 500px;
+}
+
+.confirm-button:hover {
+  background: #003366;
+}
+
+.time-slot-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.time-slot {
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  transition: 0.3s;
+  background-color: #fff;
+  color: #333;
+}
+
+.time-slot:hover {
+  background-color: #f0f0f0;
+}
+
+.time-slot.selected {
+  background-color: #007bff;
+  color: white;
+  border: 2px solid #0056b3;
+}
+
+.time-slot.reserved {
+  background-color: red;
+  color: white;
+  cursor: not-allowed;
+}
+
+.time-slot.pending {
+  background-color: yellow;
+  color: black;
+  border: 2px solid orange;
+  cursor: not-allowed;
+}
+
+.time-slot.canceled {
+  background-color: white !important; /* ✅ เวลาถูกยกเลิกจะกลับมาเป็นสีปกติ */
+  border: 1px solid #ccc !important;
+  cursor: pointer !important;
+}
+
+.swal2-actions button {
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.swal2-confirm {
+  background-color: #007bff;
+  border: none;
+}
+
+.swal2-confirm:hover {
+  background-color: #0056b3;
+}
+
+.swal2-cancel {
+  background-color: #6c757d;
+  border: none;
+}
+
+.swal2-cancel:hover {
+  background-color: #545b62;
+}
+
+.time-slot-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: black;
+}
+
+.legend-box {
+  width: 15px;
+  height: 15px;
+  display: inline-block;
+  margin-right: 5px;
+  border-radius: 3px;
+}
+
+.legend-box.pending {
+  background-color: yellow !important;
+  border: 1px solid orange;
+}
+
+.legend-box.reserved {
+  background-color: red !important;
+  border: 1px solid darkred;
+}

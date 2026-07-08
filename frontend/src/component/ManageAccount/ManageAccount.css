@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap');
+
+/* 📌 Container หลักของหน้า */
+.background-manage-account {
+    background-color: #f5f7fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Kanit", sans-serif;
+  }
+
+  .manage-account-container{
+    background-color: #f5f7fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Kanit", sans-serif;
+    width: 100%;
+  }
+  
+  /* 📌 Header */
+  .admin-header {
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #07213A;
+    padding: 15px 40px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    height: 70px;
+  }
+  
+  
+  /* 📌 ปุ่มกลับ */
+  .home-button {
+    display: flex;
+    align-items: center;
+  }
+  
+  .home-logo {
+    width: 45px;
+    height: 45px;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .home-logo:hover {
+    transform: scale(1.1);
+  }
+  
+  /* 📌 Layout หลักของ Account */
+  .account-content {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 150px;
+  }
+  
+  /* 📌 User List (แถบด้านซ้าย) */
+  .user-list-container {
+    width: 30%;
+    background-color: #0a1e33;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .user-item {
+    padding: 12px 16px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+}
+
+.user-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.user-item.selected {
+    background: #007bff;
+    color: white;
+    font-weight: bold;
+}
+  
+  .list-header {
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px;
+    text-align: center;
+    background: #00264d;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .list-header img {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .user-items {
+    margin-top: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  
+  .user-item {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #3c587a;
+    color: white;
+    transition: background 0.3s ease;
+  }
+  
+  .user-item:hover {
+    background: #004080;
+  }
+  
+  .user-item.selected {
+    background-color: #008cff;
+    font-weight: bold;
+    border-left: 5px solid white;
+  }
+  
+  /* 📌 User Details (แถบขวา) */
+  .user-details-container {
+    flex-grow: 1;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* ✅ Profile Image */
+  .profile-image {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+  }
+  
+  .profile-image img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid #007bff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+  
+  /* ✅ ข้อมูลส่วนตัว */
+  .details-header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+  }
+  
+  .info-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .info-section p {
+    background: #e3f2fd; /* 🔹 ฟ้าจาง (Light Blue) */
+    color: #0d47a1; /* 🔹 น้ำเงินเข้ม */
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  
+  /* 📌 สถานะบัญชี */
+  .status-label {
+    font-weight: bold;
+  }
+  
+  .blacklisted-text {
+    color: red;
+    font-weight: bold;
+  }
+  
+  .active-text {
+    color: green;
+    font-weight: bold;
+  }
+  
+  /* 📌 ปุ่มดำเนินการ */
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    
+  }
+  
+  .delete-button3, 
+  .blacklist-button {
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+  }
+  
+  .delete-button3 {
+    background: #e63946;
+  }
+  
+  .delete-button3:hover {
+    background: #b71c1c;
+  }
+  
+  .blacklist-button {
+    background: #ff9800;
+  }
+  
+  .blacklist-button.remove-blacklist {
+    background: #4caf50;
+  }
+  
+  /* 📌 ปุ่มดูประวัติการจอง */
+  .history-button {
+    width: 100%;
+    background: #007bff;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+    margin-top: 10px;
+  }
+  
+  .history-button:hover {
+    background: #0056b3;
+  }
+  
+  /* 📌 รายการสนามของเจ้าของ */
+  .stadium-list-container {
+    margin-top: 15px;
+  }
+  
+  .stadium-list-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 8px;
+  }
+  
+  .stadium-item {
+    background: #f4f4f4;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  
+  .no-stadium {
+    color: #999;
+    font-style: italic;
+  }
+  
+  /* 📌 Pop-up ยืนยันการลบบัญชี */
+  .delete-popup2 {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .popup-content2 {
+    text-align: center;
+  }
+  
+  .popup-buttons2 {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  
+  .confirm-delete2 {
+    background: #e63946;
+    color: white;
+  }
+  
+  .cancel-delete2 {
+    background: #aaa;
+    color: white;
+  }
+  
+  /* 📌 Responsive */
+  @media (max-width: 768px) {
+    .account-content {
+      flex-direction: column;
+    }
+  
+    .user-list-container {
+      width: 100%;
+    }
+  
+    .info-section {
+      grid-template-columns: 1fr;
+    }
+  
+    .action-buttons {
+      flex-direction: column;
+    }
+  }
+
+  .action-buttons-manage {
+    display: flex;
+
+    gap: 15px; /* ✅ ระยะห่างระหว่างปุ่ม */
+    margin-top: 20px;
+}
+
+.delete-button-manage {
+    background-color: #d32f2f; /* 🔴 สีแดงเข้ม */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(255, 0, 0, 0.2);
+    font-family: "Kanit", sans-serif;
+}
+
+.delete-button-manage:hover {
+    background-color: #b71c1c; /* 🔥 แดงเข้มขึ้นเมื่อ Hover */
+    transform: scale(1.05);
+    box-shadow: 0px 6px 12px rgba(255, 0, 0, 0.3);
+}
+
+.blacklist-button-manage {
+    background-color: #ff9800; /* 🟠 สีส้ม */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(255, 152, 0, 0.2);
+    font-family: "Kanit", sans-serif;
+}
+
+.blacklist-button-manage:hover {
+    background-color: #e68900; /* 🟠 ส้มเข้มขึ้นเมื่อ Hover */
+    transform: scale(1.05);
+    box-shadow: 0px 6px 12px rgba(255, 152, 0, 0.3);
+}
+
+.remove-blacklist {
+    background-color: #4caf50; /* ✅ สีเขียว */
+}
+
+.remove-blacklist:hover {
+    background-color: #388e3c; /* ✅ เขียวเข้มขึ้นเมื่อ Hover */
+}
+
+.history-button-manage {
+    background-color: #1E40AF; /* 🔵 สีน้ำเงินเข้ม */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(30, 64, 175, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* ✅ ระยะห่างระหว่างไอคอนและข้อความ */
+    width: 100%;
+    max-width: 250px; /* ✅ ปรับขนาดให้เหมาะสม */
+    text-align: center;
+    font-family: "Kanit", sans-serif;
+}
+
+.history-button-manage:hover {
+    background-color: #1A3A8C; /* 🔵 น้ำเงินเข้มขึ้นเมื่อ Hover */
+    transform: scale(1.05);
+    box-shadow: 0px 6px 12px rgba(30, 64, 175, 0.3);
+}
+
+.header-forward-icon {
+    filter: invert(100%) brightness(200%); /* ✅ เปลี่ยนเป็นสีขาว */
+    width: 20px; /* ✅ ปรับขนาด */
+    height: 20px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.header-forward-icon:hover {
+    transform: scale(1.1); /* ✅ เพิ่มเอฟเฟกต์ขยายเมื่อ Hover */
+}

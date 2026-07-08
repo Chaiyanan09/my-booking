@@ -1,0 +1,654 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap');
+
+.manage-substadium-details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    padding: -9px;
+    padding-top: 100px; /* ✅ ปรับตามความสูงของ Navbar */
+    box-sizing: border-box;
+    background-color: rgb(228, 228, 228); /* ✅ เปลี่ยนพื้นหลังเป็นสีขาว */
+    color: black; /* ✅ ปรับตัวอักษรเป็นสีดำเพื่อให้อ่านง่าย */
+}
+
+
+/* ส่วนหัวของ "จัดการสนามย่อย" */
+.header-container {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .header-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 20px;
+    padding-top: 20px;
+    font-family: 'Kanit', sans-serif;
+  }
+
+/* ✅ ปิดการแสดงเคอร์เซอร์พิมพ์ (Text Cursor) */
+.manage-substadium-details,
+.courts-list,
+.court-details,
+
+table {
+    user-select: none; /* ป้องกันการไฮไลต์ */
+    cursor: default; /* ไม่แสดงเคอร์เซอร์พิมพ์ */
+    
+    
+}
+
+/* ✅ ปุ่ม Home */
+.home-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: white;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .home-logo {
+    width: 35px;
+    height: 35px;
+  }
+
+/* ✅ หัวข้อ "รายการสนาม" */
+.section-title {
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Kanit', sans-serif;
+}
+
+/* กำหนดการจัดเรียงของส่วนภายใน */
+.content-container {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 80px); /* ✅ ให้เต็มจอ โดยหัก Navbar ออก */
+    padding: 20px;
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+/* ฝั่งซ้าย: รายการสนาม */
+.courts-list {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+    height: 100%;
+    overflow-y: auto;
+    font-family: 'Kanit', sans-serif;
+    
+}
+
+
+/* ตาราง */
+th {
+    background: #0b1e35; /* เปลี่ยนเป็นสีน้ำเงินเข้ม */
+    color: rgb(0, 0, 0); /* สีตัวอักษร */
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+    border-bottom: 2px solid #141414;
+    
+}
+
+/* ✅ ขอบเส้นตาราง */
+th, td {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 15px;
+}
+td {
+    text-align: center;
+    padding: 15px;
+    font-size: 16px;
+    border-bottom: 1px solid #ddd; /* เพิ่มเส้นแบ่ง */
+}
+tr:hover {
+    background-color: #f0f8ff; /* เปลี่ยนเป็นสีฟ้าอ่อนตอน hover */
+}
+
+/* ✅ แถวของตาราง (สลับสีเพิ่มความอ่านง่าย) */
+.table-row:nth-child(even) {
+    background: #f8f9fa;
+}
+.table-row:nth-child(odd) {
+    background: #ffffff;
+}
+/* ✅ ปรับตำแหน่งหัวข้อ "สถานะ" ให้ตรงกับปุ่ม */
+.status-header {
+    text-align: center;
+    padding-right: 40px;
+}
+
+.delete-header {
+    text-align: center;
+    padding-right: 0px;
+}
+
+/* ✅ ปรับปุ่มให้ชิดขวา */
+.status-cell {
+    text-align: right;
+    padding-right: 15px;
+}
+
+/* ✅ แถวของตาราง */
+.table-row {
+    cursor: pointer; 
+    transition: all 0.3s ease-in-out;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.table-row.selected {
+    background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    font-weight: bold;
+    transform: scale(1.02);
+    box-shadow: 0px 4px 12px rgba(0, 123, 255, 0.3);
+    border-radius: 10px;
+}
+.table-row:not(.selected):hover {
+    background: #e3f2fd;
+    transform: scale(1.02);
+    transition: background 0.2s ease-in-out;
+}
+.table-row.selected:hover {
+    transform: scale(1.05);
+}
+
+/* ✅ แถวที่ถูกเลือก */
+.selected {
+    background-color: #1E90FF;
+    color: white;
+}
+
+/* ✅ แถวที่ปิด (สถานะ = ปิด) */
+.closed-row {
+    background-color: #B0B0B0 !important;
+    color: #ffffff !important;
+}
+
+.toggle-btn {
+    display: inline-block;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 12px;
+    transition: 0.3s ease-in-out;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+    border: none;
+}
+
+/* ✅ Hover ให้ดูมีมิติ */
+.toggle-btn:hover {
+    transform: scale(1.05);
+}
+
+.btn-close {
+    background-color: #ff4d4d;
+    color: white;
+}
+.btn-close:hover {
+    background-color: #cc0000;
+    transform: scale(1.08);
+}
+
+.btn-open-sta {
+    background-color: #28a745;  /* ✅ สีเขียวสด */
+    color: white;
+    padding: 10px 18px;  /* ✅ ขยาย padding */
+    font-size: 16px;  /* ✅ ขนาดตัวอักษรใหญ่ขึ้น */
+    font-weight: bold;  /* ✅ ทำให้ตัวอักษรหนา */
+    border: none;
+    border-radius: 8px;  /* ✅ ทำให้ขอบมน */
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  /* ✅ เพิ่มเงา */
+    display: inline-flex;  /* ✅ จัดให้อยู่ตรงกลาง */
+    align-items: center;  /* ✅ ทำให้เนื้อหาอยู่กึ่งกลาง */
+    gap: 8px;  /* ✅ เพิ่มระยะห่างระหว่างไอคอนกับข้อความ */
+    text-align: center;
+}
+
+/* ✅ เอฟเฟกต์ตอน Hover */
+.btn-open-sta:hover {
+    background-color: #1e7e34;
+    transform: scale(1.08);  /* ✅ ขยายเล็กน้อย */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);  /* ✅ เพิ่มเงาตอน hover */
+}
+
+/* ✅ เอฟเฟกต์ตอนกด */
+.btn-open-sta:active {
+    transform: scale(0.98);  /* ✅ ลดขนาดเล็กน้อย */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+.btn-closed-sta {
+    background-color: #dc3545;  /* 🔴 สีแดงเข้ม */
+    color: white;
+    padding: 10px 18px;  /* ✅ ขยาย padding */
+    font-size: 16px;  /* ✅ ขนาดตัวอักษรใหญ่ขึ้น */
+    font-weight: bold;  /* ✅ ทำให้ตัวอักษรหนา */
+    border: none;
+    border-radius: 8px;  /* ✅ ทำให้ขอบมน */
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  /* ✅ เพิ่มเงา */
+    display: inline-flex;  /* ✅ จัดให้อยู่ตรงกลาง */
+    align-items: center;  /* ✅ ทำให้เนื้อหาอยู่กึ่งกลาง */
+    gap: 8px;  /* ✅ เพิ่มระยะห่างระหว่างไอคอนกับข้อความ */
+    text-align: center;
+}
+
+/* ✅ เอฟเฟกต์ตอน Hover */
+.btn-closed-sta:hover {
+    background-color: #b02a37;  /* 🔴 สีแดงเข้มขึ้น */
+    transform: scale(1.08);  /* ✅ ขยายเล็กน้อย */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);  /* ✅ เพิ่มเงาตอน hover */
+}
+
+/* ✅ เอฟเฟกต์ตอนกด */
+.btn-closed-sta:active {
+    transform: scale(0.98);  /* ✅ ลดขนาดเล็กน้อย */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ✅ ฝั่งขวา: รายละเอียดสนาม */
+.image-gallery {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-start; /* ✅ ทำให้ชิดซ้าย */
+}
+
+.stadium-image {
+    width: 100px; /* ✅ ขนาดของรูป */
+    height: 100px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #ccc;
+}
+
+/* ✅ ปุ่มเพิ่มรูป */
+.image-upload-box {
+    width: 100px;
+    height: 100px;
+    border: 2px dashed #888;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.image-upload-box:hover {
+    background-color: #f0f0f0;
+}
+
+.plus-icon {
+    font-size: 40px;
+    color: #555;
+}
+
+/* ✅ ซ่อน input file */
+.file-input-hidden {
+    display: none;
+}
+
+
+/* ฝั่งขวา: ข้อมูลสนาม */
+.court-details {
+    flex: 1; /* ✅ ขยายให้เต็มพื้นที่ */
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    height: 100%; /* ✅ ให้สูงเท่ากับ .content-container */
+    overflow-y: auto; /* ✅ ทำให้ Scroll ได้ถ้ามีข้อมูลเยอะ */
+    font-family: 'Kanit', sans-serif;
+    
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15); /* ✅ เพิ่มมิติ */
+
+}
+
+
+/* ✅ ปรับ Scrollbar ให้ดูดีขึ้น */
+.court-details::-webkit-scrollbar {
+    width: 8px;
+}
+
+.court-details::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.court-details::-webkit-scrollbar-track {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ✅ ปรับ input และ textarea */
+.court-details input,
+.court-details textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 8px; /* ✅ ลดระยะห่าง */
+    font-size: 16px;
+    background-color: white;
+    color: black;
+    font-family: 'Kanit', sans-serif;
+}
+
+/* ✅ ล็อก input เมื่อไม่ได้กดแก้ไข */
+.court-details input[readonly],
+.court-details textarea[readonly] {
+    background-color: #f5f5f5;
+    color: #777;
+    border: 1px solid #ddd;
+    cursor: not-allowed;
+}
+
+/* ✅ ปุ่มแก้ไข/บันทึก และเพิ่ม/ยกเลิก */
+.details-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px; /* ✅ ลดระยะห่าง */
+}
+
+.edit-btn {
+    background-color: #2196F3;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Kanit', sans-serif;
+}
+
+.cancel-btn {
+    background-color: #DC3545;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Kanit', sans-serif;
+}
+
+/* ✅ ปรับขนาดปุ่มเมื่อ hover */
+.edit-btn:hover {
+    background-color: #1976D2;
+}
+
+.cancel-btn:hover {
+    background-color: #C82333;
+}
+
+.add-btn {
+    background-color: #28a745;
+    color: white;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background-color: #1e7e34;
+    transform: scale(1.05);
+}
+.save-btn {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Kanit', sans-serif;
+}
+
+.save-btn:hover {
+    background-color: #218838;
+}
+
+.delete-cell {
+    text-align: center;
+    padding-left: 10px;
+}
+
+.delete-btn {
+    width: 45px; /* ✅ ขยายปุ่มให้ใหญ่ขึ้น */
+    height: 45px;
+    background: #f3a7a7; /* ✅ ใช้สีแดงสด */
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%; /* ✅ ทำให้เป็นปุ่มวงกลม */
+    font-size: 22px; /* ✅ ขยายขนาดตัว ❌ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease-in-out;
+    box-shadow: 0px 3px 6px rgba(255, 0, 0, 0.3);
+}
+
+/* ✅ ปรับดีไซน์ตอน hover ของปุ่ม ❌ */
+.delete-btn:hover {
+    background: #cc0000; /* ✅ สีแดงเข้มขึ้น */
+    transform: scale(1.1);
+    box-shadow: 0px 6px 12px rgba(255, 0, 0, 0.5);
+}
+
+/* ✅ ปรับปุ่ม "แก้ไขที่เลือก - เพิ่ม" ให้ดูสมดุล */
+.details-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px; /* ✅ เพิ่มระยะห่าง */
+}
+
+/* ✅ ทำให้พื้นหลังมืดลง */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* สีดำโปร่งแสง */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* ✅ ป็อปอัพยืนยันการลบ */
+.delete-popup {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    width: 350px;  /* ✅ ขยายขนาด */
+    max-width: 90%; /* ✅ ป้องกันการซ่อนข้อความ */
+}
+
+.delete-popup h2 {
+    font-size: 20px;
+    color: black;  /* ✅ ป้องกันสีขาว */
+    margin-bottom: 10px;
+}
+
+.delete-popup p {
+    font-size: 16px;
+    color: black;  /* ✅ ป้องกันสีขาว */
+    word-wrap: break-word; /* ✅ ป้องกันข้อความซ้อน */
+}
+
+/* ✅ ปุ่มปิดป็อปอัพ */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* ✅ ช่องพิมพ์ยืนยัน */
+.delete-popup input {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* ✅ ปรับปุ่มให้ใหญ่ขึ้น */
+.confirm-delete-btn {
+    background-color: red;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ✅ ปิดปุ่มถ้าผู้ใช้ยังไม่พิมพ์ "Delete" */
+.confirm-delete-btn:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+.navbar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: white; /* หรือสีที่ต้องการ */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* เพิ่มเงาเล็กน้อย */
+    z-index: 1000; /* ให้อยู่เหนือเนื้อหาอื่น */
+}
+
+.court-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f5f5f5;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: 0.3s ease-in-out;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+.court-item.selected {
+    background: #007bff;
+    color: white;
+    box-shadow: 0px 6px 12px rgba(0, 123, 255, 0.3);
+    transform: scale(1.02);
+}
+
+.toggle-btn, .delete-btn {
+    width: 90px; /* ✅ ปรับให้ปุ่มใหญ่ขึ้น */
+    height: 40px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease-in-out;
+}
+
+.toggle-btn:hover, .delete-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.court-name {
+    font-weight: bold;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #ddd;
+    text-align: center;
+}
+
+
+/* ✅ เมื่อ Hover รายการ Court */
+.court-item:hover {
+    background: #e0e0e0;
+    transform: scale(1.02);
+}
+
+.courts-list, .court-details {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15); /* ✅ เพิ่มเงา */
+}
+
+.add-court-btn {
+    background: linear-gradient(135deg, #07213A, #0B2C4A); /* ✅ ไล่เฉดสีน้ำเงินเข้ม */
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px; /* ✅ โค้งเล็กน้อย */
+    width: 100%; /* ✅ ขยายให้เต็มตาราง */
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(7, 33, 58, 0.3); /* ✅ เพิ่มเงาสีน้ำเงิน */
+    margin-top: 10px;
+    position: relative;
+    top:300px;
+}
+
+/* ✅ เอฟเฟกต์ Hover */
+.add-court-btn:hover {
+    background: linear-gradient(135deg, #0B2C4A, #104060); /* ✅ เปลี่ยนเฉดสีให้เข้มขึ้น */
+    transform: scale(1.02); /* ✅ ขยายขึ้นเล็กน้อย */
+    box-shadow: 0px 6px 14px rgba(7, 33, 58, 0.5);
+}
+
+/* ✅ เอฟเฟกต์ตอนกด */
+.add-court-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0px 2px 6px rgba(7, 33, 58, 0.3);
+}
+
+.courts-list thead th{
+    background-color: #0056b3;
+}

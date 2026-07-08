@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap');
+
+/* ปรับแต่งหน้าหลัก */
+.history-page {
+  padding: 20px;
+  text-align: center;
+  background-color: #f5f7fa; /* Gradient สีฟ้า-ม่วง */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* หัวข้อหลัก */
+.history-title {
+  font-size: 28px;
+  margin-top: 100px;  /* ✅ เพิ่มระยะห่างด้านบน */
+  margin-bottom: 20px;
+  color: #07213A;;
+  font-weight: bold;
+  text-align: center; /* ✅ จัดให้อยู่ตรงกลาง */
+}
+
+/* คอนเทนเนอร์ของการ์ด */
+.history-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* ✅ จัดให้อยู่ตรงกลางแนวตั้ง */
+  justify-content: center; /* ✅ จัดให้อยู่ตรงกลางแนวนอน */
+  width: 100%;
+  max-width: 1200px; /* ✅ กำหนดขนาดเพื่อให้กึ่งกลาง */
+  margin: 0 auto; /* ✅ บังคับให้กึ่งกลางของหน้า */
+  gap: 20px;
+}
+
+/* การ์ดแต่ละรายการ */
+.history-card {
+  width: 95%;
+  max-width: 1200px; /* ✅ ปรับให้กว้างขึ้น */
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  display: flex; /* ✅ จัดให้เป็นแนวนอน */
+  flex-direction: row; /* ✅ รูปภาพอยู่ซ้าย ข้อมูลอยู่ขวา */
+  align-items: center; /* ✅ จัดให้อยู่กึ่งกลางแนวตั้ง */
+  justify-content: space-between; /* ✅ ให้มีระยะห่างที่เหมาะสม */
+  gap: 20px; /* ✅ เพิ่มช่องว่างระหว่างรูปกับข้อมูล */
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  text-align: left;
+  background: linear-gradient(135deg, #ffffff, #f3f3f3);
+}
+
+/* เอฟเฟกต์ hover */
+.history-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 🔵 รูปภาพสนาม (อยู่ฝั่งซ้าย) */
+.history-image {
+  flex-shrink: 0; /* ✅ ป้องกันการบีบรูป */
+  width: 280px; /* ✅ ปรับขนาดรูป */
+}
+
+.history-image img {
+  width: 100%; /* ✅ ทำให้รูปเต็มพื้นที่ */
+  height: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid #0D2A8B;
+}
+
+/* 🟠 รายละเอียดของประวัติ (อยู่ฝั่งขวา) */
+.history-details {
+  flex: 1; /* ✅ ให้เนื้อหาขยายเต็มพื้นที่ */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+/* ✅ ปรับสีของ "สถานะ" */
+.status-label {
+  color: black;
+  font-weight: bold;
+}
+
+/* ✅ ปุ่มรีวิวสนาม */
+.review-button-his {
+  background-color: #1E40AF;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+  margin-top: 10px;
+  font-family: "Kanit", sans-serif;
+}
+
+.review-button-his:hover {
+  background-color: #0D2A8B;
+}
+
+/* ✅ ปรับสีของ
+
+
+
+
+/* ✅ ปรับสีของ "สถานะ:" ให้เป็นสีดำ */
+.status-label {
+  color: black;
+  font-weight: bold;
+}
+
+
+
+
+/* ข้อความเมื่อไม่มีประวัติการจอง */
+.no-history {
+  font-size: 20px;
+  color: #0D2A8B;
+  margin-top: 20px;
+}
+
+/* สไตล์สถานะ */
+.status {
+  font-weight: bold;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  display: inline-block;
+  text-transform: uppercase;
+  margin-top: 5px auto;
+}
+
+/* สีของแต่ละสถานะ */
+.status.paid {
+  color: white;
+  background-color: #28a745;
+}
+
+.status.canceled {
+  color: white;
+  background-color: #dc3545;
+}
+
+.status.pending {
+  color: black;
+  background-color: #ffc107;
+}
+
+.status.confirmed {
+  color: white !important;
+  background-color: #167503;
+}
+
+.status.rejected {
+  color: white;
+  background-color: #960f0f;
+}
+
+/* สไตล์รายการกีฬาแต่ละรายการ */
+.detail-item {
+  background: #f4f4f4;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  width: 100%;
+  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* ปรับแต่งตัวหนังสือ */
+.detail-item p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+/* ขนาดตัวหนังสือของหัวข้อ */
+.history-details h2 {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #0D2A8B;
+}
+
+/* สไตล์สำหรับราคารวม */
+.total-price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  background-color: #f4f4f4;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  text-align: center;
+  width: fit-content;
+}
+
+/* ✅ ปรับสไตล์ให้เหตุผลปฏิเสธอยู่ติดกับ Status */
+.rejection-reason {
+  color: #d9534f; /* สีแดงเข้ม */
+  font-weight: bold;
+  margin-left: 10px; /* เว้นระยะห่างจาก Status */
+  display: inline-block; /* ให้อยู่ในบรรทัดเดียวกัน */
+}
+

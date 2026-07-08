@@ -1,0 +1,544 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inder&display=swap');
+
+
+/* 📌 Navbar (เต็มขอบจอ) */
+.profile-header {
+  width: 100%;
+  background: #07213A;
+  padding: 15px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+.nav-menu button {
+  outline: none; /* ✅ ลบเส้นขอบ focus */
+  border: none; /* ✅ ลบกรอบทั้งหมด */
+}
+
+.nav-menu button:focus {
+  outline: none; /* ✅ เอา focus outline ออก */
+  border: none; /* ✅ ลบเส้นขอบ */
+  box-shadow: none; /* ✅ เอาเงาออก ถ้ามี */
+}
+
+.nav-menu {
+  display: flex;
+  gap: 40px; /* ✅ เพิ่มระยะห่างระหว่างเมนู */
+  justify-content: center; /* ✅ จัดให้อยู่ตรงกลาง */
+  padding: 15px 0; /* ✅ เพิ่มระยะขอบบน-ล่าง */
+}
+
+
+/* 📌 ปุ่มเมนู */
+.nav-menu button {
+  background: none !important; /* ✅ เอาพื้นหลังออก */
+  border: none !important; /* ✅ เอากรอบออก */
+  color: white; /* ✅ สีตัวอักษร */
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  padding: 5px 0; /* ✅ เพิ่มพื้นที่คลิก */
+  transition: color 0.3s ease-in-out;
+  white-space: nowrap;
+  font-family: "Kanit", sans-serif;
+  
+}
+
+.nav-menu button:hover {
+  color: white; /* ✅ เปลี่ยนสีเมื่อโฮเวอร์ */
+}
+
+/* ✅ เส้นใต้เมื่อ hover */
+.nav-menu button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px; /* ✅ ระยะห่างจากตัวอักษร */
+  width: 0%;
+  height: 3px;
+  background-color: white;
+  transition: width 0.3s ease-in-out, left 0.3s ease-in-out;
+  font-family: "Kahit", sans-serif;
+}
+
+.nav-menu button:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.profile-container {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  padding: 60px 20px 20px; /* ✅ Add top padding to push everything down */
+  background: #f4f7f9;
+  min-height: 100vh;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  gap: 20px;
+}
+
+
+.profile-card {
+  background: #162336;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  width: 350px; /* ✅ Fixed width */
+  min-height: 150px; /* ✅ Ensures card maintains height */
+  max-height: 900px; /* ✅ Prevents over-stretching */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex-shrink: 0; /* ✅ Prevents shrinking when zooming out */
+  top : 100px;
+  justify-content: flex-start;
+}
+
+
+
+.profile-content {
+  width: 80%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* ✅ Space between personal info & address */
+  margin-top: 100px; /* ✅ Moves the card downward */
+}
+
+.profile-content .info-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.logout-button {
+  width: 100%;
+  max-width: 280px;
+  padding: 15px ; /* Adds height padding */
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  transition: background 0.3s ease;
+  margin-bottom: 100px;
+  position : relative;
+  top : -10px;
+  font-family: "Kanit", sans-serif;
+
+}
+.logout-button:hover {
+  background-color: #a71d2a;
+}
+
+
+/* 📌 กำหนดขนาดของการ์ด */
+.user-info-card,
+.location-info-card {
+  width: 100%;
+}
+
+.profile-image {
+  width: 200px; /* ✅ ปรับขนาดกว้าง */
+  height: 200px; /* ✅ ปรับขนาดสูง */
+}
+
+
+.profile-image {
+  width: 200px;  /* ✅ ปรับขนาดกว้าง */
+  height: 150px; /* ✅ ปรับขนาดสูง */
+  border-radius: 0px; /* ✅ ทำให้เป็นสี่เหลี่ยม */
+  overflow: hidden; /* ✅ ป้องกันภาพเกินขอบ */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 3px solid #f7f7f7; /* ✅ ขอบสีน้ำเงิน */
+  background-color: white;
+  position : relative;
+  top : 10px;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ✅ ป้องกันภาพยืด */
+  
+}
+
+.profile-image, .profile-image img {
+  border-radius: 15px !important;
+  width: 300px !important;
+  height: 300px !important;
+ 
+}
+/* Form Layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+nav button{
+  background: #34495e;
+  color: white;
+  border: none;
+  padding: 8px;
+  margin: 5px 0;
+  font-size: 14px;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+
+.profile-content h2 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #000;
+}
+
+h3 {
+  color: #000;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+
+.edit-icon-profile {
+  color: white;
+  font-size: 14px;
+}
+
+.profile-buttons button {
+  width: 80%; /* ✅ Adjust width to look better */
+  max-width: 300px; /* ✅ Prevents excessive stretching */
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.profile-buttons button {
+  width: 80%; /* ✅ Adjust width to look better */
+  max-width: 300px; /* ✅ Prevents excessive stretching */
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+
+.edit-profile-button,
+.save-button {
+  width: 85%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  margin-top: 10px;
+  font-family: "Kanit", sans-serif;
+  background: #1167B1; /* น้ำเงิน */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* ✅ เพิ่มเงาให้ดูมีมิติ */
+}
+
+.edit-profile-button:hover,
+.save-button:hover {
+  background: linear-gradient(135deg, #1167B1, #1A8BF3); /* ✅ สีที่สว่างขึ้นเมื่อ Hover */
+  transform: translateY(-2px); /* ✅ เพิ่มเอฟเฟกต์เด้งขึ้นเล็กน้อย */
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3); /* ✅ เพิ่มเงาเมื่อ Hover */
+}
+
+.edit-profile-button:active,
+.save-button:active {
+  transform: translateY(1px); /* ✅ ลดลงเล็กน้อยเมื่อกด */
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+.image-upload-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  position: relative;
+}
+
+
+.image-upload-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+.input-group input, .input-group select {
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  width: 100%;
+}
+
+/* ฟอร์ม Input */
+.input-group input {
+  padding: 6px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #333;
+  /* เปลี่ยนสีฟอนต์เป็นดำ */
+  background-color: #fff;
+  /* พื้นหลังขาว */
+}
+
+.input-group input[readonly] {
+  background-color: #e9ecef;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.account-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: center; /* ✅ จัดให้อยู่กึ่งกลาง */
+  align-items: center;
+  gap: 15px; /* ✅ เพิ่มช่องว่างระหว่างปุ่ม */
+  width: 100%; /* ✅ ปรับให้เต็ม container */
+  position: relative;
+  top: 150px; /* ✅ ลดระยะห่างจากปุ่มด้านบน */
+  padding: 10px 0; /* ✅ เพิ่ม padding ให้สมดุล */
+}
+
+.forgot-password-user {
+  font-size: 14px;
+  color: #ffffff; /* ✅ เปลี่ยนเป็นสีขาวให้เข้ากับธีม */
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px 20px;
+  border: 2px solid #1e90ff; /* ✅ กรอบสีฟ้า */
+  border-radius: 8px;
+  background: transparent; /* ✅ ไม่มีพื้นหลัง */
+  transition: all 0.3s ease-in-out;
+  text-align: center;
+}
+
+.forgot-password-user:hover {
+  background: #1e90ff; /* ✅ เปลี่ยนเป็นสีฟ้าเมื่อ hover */
+  color: white; /* ✅ ตัวอักษรเป็นสีขาว */
+  text-decoration: none;
+}
+
+.forgot-password-user, .user-delete {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 280px;
+  padding: 12px 0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+/* ✅ Forgot Password Button */
+.forgot-password-user {
+  background: transparent; /* ไม่มีพื้นหลัง */
+  color: white;
+  background: transparent; /* ไม่มีพื้นหลัง */
+  cursor: pointer;
+  
+
+}
+
+.forgot-password-user:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+.forgot-password-user:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+/* ✅ Delete Account - Styled as a Button */
+.user-delete {
+  background: transparent; /* ไม่มีพื้นหลัง */
+  color: #dc3545;
+  border: 2px solid #dc3545; /* กรอบสีแดง */
+  cursor: pointer;
+}
+
+.user-delete:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* ✅ ปรับแต่ง Input */
+.swal-input-custom {
+  width: 100% !important;
+  max-width: 400px !important;
+  text-align: center;
+  padding: 10px;
+}
+
+/* ✅ ปุ่มยืนยัน (เปลี่ยนเป็นสีแดง) */
+.swal-confirm-btn {
+  background-color: #d33 !important;
+  color: white !important;
+  border-radius: 6px;
+}
+
+/* ✅ ปุ่มยกเลิก (เปลี่ยนเป็นสีเทาเข้ม) */
+.swal-cancel-btn {
+  background-color: #6c757d !important;
+  color: white !important;
+  border-radius: 6px;
+}
+
+
+/* ✅ ปุ่มยืนยันเมื่อ Hover */
+.swal-confirm-btn:hover {
+  background-color: #b02a2a !important;
+  /* 🔥 สีแดงเข้มขึ้น */
+}
+
+/* ✅ ปุ่มยกเลิกเมื่อ Hover */
+.swal-cancel-btn:hover {
+  background-color: #5a6268 !important;
+  /* 🔥 สีเทาเข้มขึ้น */
+}
+
+
+
+
+/* 🎬 เอฟเฟกต์แสดง Modal */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+    /* ⬆️ ขยับขึ้นเล็กน้อย */
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ✨ TITLE */
+.modal h2 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* ✨ SUBTEXT */
+.modal p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* 🔹 BUTTON CONTAINER */
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ✅ CONFIRM BUTTON */
+.confirm-button {
+  background: #1e3a8a;
+  /* 🔵 สีน้ำเงินเข้ม */
+  color: white;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.confirm-button:hover {
+  background: #3b82f6;
+  /* 🔵 เปลี่ยนเป็นสีฟ้าสว่างขึ้น */
+}
+
+/* ❌ CANCEL BUTTON */
+.cancel-button {
+  background: #e11d48;
+  /* 🔴 สีแดง */
+  color: white;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.cancel-button:hover {
+  background: #f87171;
+  /* 🔴 สีแดงอ่อนลง */
+}
+
+.input-group select {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+
+}

@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap');
+
+.payment-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1100px; /* เพิ่มขนาดให้กว้างขึ้น */
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    font-family: 'Kanit', sans-serif;
+    background-color: #ffffff;
+}
+
+/* 🔹 ส่วนบน: รายละเอียดสนาม */
+.payment-top {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* ✅ ทำให้ตรงกลาง */
+    gap: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ccc;
+    text-align: center;
+}
+
+.image-top {
+    width: 450px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ✅ ทำให้ info-top อยู่ชิดขวาแต่ยังอยู่ตรงกลาง */
+.info-top {
+    flex: 1;
+    max-width: 600px; /* จำกัดความกว้างเพื่อให้ดูไม่กว้างเกิน */
+}
+
+.arena-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.arena-details {
+    flex: 1;
+    text-align: left;
+    color: #000;
+}
+
+.arena-details h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #002246;
+    font-weight: bold;
+}
+
+.price {
+    font-size: 24px;
+    color: red;
+    font-weight: bold;
+}
+
+/* 🔹 ส่วนล่าง: การชำระเงิน */
+.payment-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    margin-top: 25px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 12px;
+}
+
+/* ✅ QR Code */
+.qr-section {
+    text-align: flex-start;
+}
+
+.qr-code {
+    width: 320px;
+    height: 380px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ✅ ข้อมูลธนาคาร */
+.bank-info {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+    border: 2px solid #ddd;
+    color: #000;
+}
+
+.payment-timer {
+    color: red;
+}
+
+/* ✅ อัปโหลดสลิป */
+.slip-upload {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+}
+
+.slip-upload label {
+    font-size: 16px;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+.slip-upload input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* 🔘 ปุ่ม */
+.payment-actions {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+    justify-content: center;
+}
+
+.confirm-payment,
+.cancel-booking {
+    padding: 14px 25px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.confirm-payment {
+    background-color: #002246;
+    color: white;
+}
+
+.cancel-booking {
+    background-color: #ca0014;
+    color: white;
+}
+
+.confirm-payment:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.cancel-booking:hover {
+    background-color: #b02a37;
+    transform: scale(1.05);
+}

@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Inder&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap');
+
+/* ✅ Navbar หลัก */
+.navbar-homepage {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #07213A;
+    padding: 20px 30px;
+    font-family: 'Inder', sans-serif;
+    height: 100px;
+}
+
+/* ✅ ปุ่มด้านซ้าย */
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ✅ ปรับปุ่ม โปรโมชั่น */
+.navbar-button-homepage {
+    background-color: #fff;
+    color: #07213A;
+    border: 1px solid #07213A;
+    padding: 8px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: background 0.3s ease-in-out;
+    font-family: 'Kanit', sans-serif;
+}
+
+.navbar-button-homepage:hover {
+    background-color: #d1d1d1;
+}
+
+/* ✅ โลโก้และ MatchWeb */
+.navbar-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar-logo-img-homepage {
+    width: 80px;
+    height: 80px;
+    margin-right: 10px;
+}
+
+.navbar-title {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* ✅ ปุ่ม ☰ */
+.menu-icon {
+    background-color: #fff;
+    color: #07213A;
+    border: 1px solid #07213A;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* ✅ เมื่อ Hover */
+.menu-icon:hover {
+    background-color: #e1e1e1;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    transform: scale(1.1);
+}
+
+/* ✅ หมุน ☰ เมื่อกด Dropdown */
+.icon {
+    display: inline-block;
+    transition: transform 0.4s ease-in-out;
+}
+
+/* ✅ เมื่อ Dropdown เปิดให้ ☰ หมุน */
+.icon.rotate {
+    transform: rotate(180deg);
+}
+
+/* ✅ Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 3px 3px 30px rgba(118, 96, 168, 0.2);
+    width: fit-content;
+    min-width: 150px;
+    padding: 5px 0;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    visibility: hidden;
+    overflow: hidden;
+    
+}
+
+/* ✅ แสดง Dropdown เมื่อเปิด */
+.dropdown-menu.open {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    
+}
+
+/* ✅ ปรับแต่งปุ่มใน Dropdown */
+.dropdown-menu button {
+    background: none !important; /* ✅ เอาแถบสีเทาออก */
+    border: none;
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    width: 100%;
+    transition: color 0.3s ease, transform 0.3s ease;
+    font-family: 'Kanit', sans-serif;
+}
+
+/* ✅ ปรับ `|` ให้อยู่ชิดซ้ายพอดี */
+.dropdown-menu button::before {
+    content: "|";
+    color: transparent;
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+/* ✅ เพิ่ม `|` เมื่อ Hover และเปลี่ยนสี */
+.dropdown-menu button:hover::before {
+    color: currentColor;
+}
+
+/* ✅ เปลี่ยนสีข้อความเมื่อ Hover และเอาแถบสีเทาออก */
+.dropdown-menu button:hover {
+    color: #39BBDF;
+    transform: translateX(10px);
+    background: none !important;
+}
+
+/* ✅ ป๊อปอัปออกจากระบบ */
+.logout-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.logout-popup {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logout-popup p {
+    color: #000;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ✅ ปุ่มใน Popup */
+.logout-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.confirm-btn {
+    background-color: #5bc0de;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    flex: 1;
+}
+
+.cancel-btn {
+    background-color: #5bc0de;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    flex: 1;
+}
+
+.confirm-btn:hover {
+    background-color: #31b0d5;
+}
+
+.cancel-btn:hover {
+    background-color: #c9302c;
+}

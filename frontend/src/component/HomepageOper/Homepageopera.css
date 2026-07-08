@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Inder&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap');
+
+
+/* โครงสร้างหลัก */
+.homepage-container77 {
+  width: 1250px; 
+  height: auto;
+  margin: 80px auto;
+  text-align: center;
+  padding: 40px;
+  background: #ffffff; /* ทำให้สีเทาเข้มขึ้นเล็กน้อย */
+  border-radius: 25px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.18); /* เพิ่มเงาให้นุ่มขึ้น */
+  transition: transform 0.3s ease-in-out, background 0.3s;
+  position: relative;
+  top: 50px;
+  z-index: 2;
+
+}
+
+.homepage-container77:hover {
+  transform: translateY(-5px);
+  background: #ffffff;
+}
+
+/* หัวข้อหลัก */
+.homepage-title77 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #222;
+  font-family: 'Kanit', sans-serif;
+}
+
+/* กล่องเมนู */
+.menu-container77 {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin-bottom: 30px;
+}
+
+/* กล่องเมนู */
+.menu-box77 {
+  background: linear-gradient(145deg, #f0f0f0, #d4d4d4); /* ปรับให้ตัดกับพื้นหลัง */
+  width: 30%;
+  padding: 35px;
+  height: 500px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease-in-out;
+}
+
+.menu-box77:hover {
+  transform: translateY(-5px);
+  background: linear-gradient(145deg, #e4e4e4, #c9c9c9);
+}
+
+/* ไอคอนเมนู */
+.menu-icon77 {
+  width: 100px; 
+  height: 100px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.menu-box77:hover .menu-icon77 {
+  transform: scale(1.08);
+}
+
+/* ข้อความในเมนู */
+.menu-text77 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #222;
+  font-family: 'Kanit', sans-serif;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px 20px;
+  transition: color 0.3s ease-in-out;
+}
+
+.menu-text77:hover {
+  color: #007acc;
+}
+
+/* กล่องรีวิว */
+.review-box77 {
+  width: 30%;
+  height: 500px;
+  background: linear-gradient(145deg, #f0f0f0, #d4d4d4);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease-in-out;
+}
+
+.review-box77:hover {
+  transform: translateY(-5px);
+  background: linear-gradient(145deg, #e4e4e4, #c9c9c9);
+}
+
+/* หัวข้อรีวิว */
+.review-title77 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #222;
+  font-family: 'Kanit', sans-serif;
+}
+
+/* รีวิวทั้งหมด */
+.review-all77 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  width: 950px; /* ลดความกว้างลงเล็กน้อย */
+  margin: auto;
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ไอคอนรีวิว */
+.chat-icon77 {
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+}
+
+/* ปรับแต่งข้อความ */
+.review-text77 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  font-family: 'Kanit', sans-serif;
+  transition: color 0.3s ease-in-out;
+}
+
+.review-text77:hover {
+  color: #007acc;
+}
+
+/* ปุ่ม Skip */
+.skip-button77 {
+  background: linear-gradient(145deg, #007acc, #1e90ff);
+  color: white;
+  font-size: 18px;
+  padding: 12px 40px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.2);
+  font-family: 'Kanit', sans-serif;
+}
+
+.skip-button77:hover {
+  background: linear-gradient(145deg, #005fa3, #007acc);
+  transform: scale(1.05);
+}
+
+/* เพิ่ม Animation เวลาคลิก */
+.skip-button77:active {
+  transform: scale(0.95);
+}
+
+/* ปรับให้มีผลเฉพาะหน้านี้ */
+.homepage-wrapper {
+  background-color: #ffffff;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('./images/backk.jpg') no-repeat center center/cover; /* ตั้งค่าพื้นหลัง */
+  overflow: auto;
+  height: 100vh;
+}
+
+.homepage-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)); /* ปรับความเข้มของสีที่นี่ */
+  z-index: 1; /* ให้ overlay อยู่เหนือ background */
+}
+
+.overview-container77 {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.overview-button77 {
+  background-color: #007bff;
+  color: white;
+  font-size: 18px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.overview-button77:hover {
+  background-color: #0056b3;
+}
+
+/* ✅ Container สำหรับปุ่ม */
+.overview-container77 {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* ✅ ปุ่มหลัก */
+.overview-button77 {
+  background: linear-gradient(135deg, #007bff, #0056b3); /* 🔹 ไล่สีฟ้าสวยงาม */
+  color: white;
+  padding: 12px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* ✅ เอฟเฟกต์เมื่อโฮเวอร์ */
+.overview-button77:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0px 6px 15px rgba(0, 123, 255, 0.3);
+  background: linear-gradient(135deg, #0056b3, #004494);
+}
+
+/* ✅ เอฟเฟกต์เมื่อคลิก */
+.overview-button77:active {
+  transform: scale(0.98);
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
